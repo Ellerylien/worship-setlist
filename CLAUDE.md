@@ -26,4 +26,5 @@
 - 字體層級：標籤（時間、角色名、Key 等）用思源黑體 14px、陶褐色；內容（時段內容、人名、歌名、標題）用仙人掌體。
 - 點曲目的 Key 方塊會在下方面板開啟 Autotune 並套用該曲（同網域 iframe，靠 Autotune 的 `#songs .song[data-idx]` 曲目卡）；Autotune 若改了曲目卡的結構，`tunerPick` 要跟著改。
 - 標題、歌名、人名用仙人掌體（Cactus Classical Serif，傳承字形）。會被畫成異體的字（例：為→爲、彥→彦、說→説、真→眞、尚→尙）改用思源宋體顯示：`<style>` 第二行 `@import` 的 Noto Serif TC `text=` 參數就是補字清單。每週若新的人名或歌名出現異體（和公告寫法不同），把那個字加進這個清單（URL 編碼）。
+- **現場編輯**：網址加 `?edit` 進入編輯模式（需在該手機設定一次 GitHub fine-grained 存取碼，只給本 repo 的 Contents 讀寫）。可改每首歌的 Key、速度、備註，會直接提交到 main（提交訊息以「現場調整：」開頭）。所以**每週更新前一定先 `git pull` 拿最新的 main**，不要蓋掉現場改過的內容。`var groups=…;` 必須維持單獨一行、用單引號字串的寫法，編輯功能靠這個格式讀寫。
 - JavaScript 保持 ES5 語法（照顧 LINE 內建瀏覽器）。
