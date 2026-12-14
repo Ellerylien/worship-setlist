@@ -100,3 +100,55 @@ EG：知予
 - `音控：(現場(線上))志翔` → `音控（現場／線上）：志翔`。
 - 「謝謝大家~」等寒暄不放進網頁。
 - 最後一首 `D[暫定77](只跑Chorus&Bridge)`：速度 77，備註寫成「暫定（只跑Chorus&Bridge）」（使用者確認過）。BPM 括號裡的文字移到備註。
+
+## 範例 C：12/20 聖誕節慶（A／B 兩組、只有預備時間）
+
+```
+12月第3週主日 聖誕節慶敬拜配搭時間
+10/20（日）本週有兩part敬拜，故時間安排如下：
+7:40 假設樂器
+8:00 Sound Check
+B組曲目練習
+8:50 ～09:00
+A組主領 Sound Check
+A組曲目練習
+
+A組曲目：
+心唱哈利路亞 Heart sing hallelujah （D, 66*2)
+https://youtu.be/EzcBK0hFlBA?si=RsrGelz56pvHm12Y
+Because He lives 因他活著 （D, 62*2)
+https://youtu.be/ukg2YRIsHWA
+He has done great thing 他成就奇事 （E, 78)
+https://youtu.be/o1idtrFW3N8?si=KL2edSLY2k8rkcyM
+B組曲目：
+1.喔聖善夜(O holy night) Ab 6/8 72
+https://youtu.be/izx1P9jvLw0?si=To7nZkC3dGCw98C_
+2.齊來崇拜(O come all ye faithful) Ab 66*2
+https://youtu.be/2bWy89syvTg?si=ElM0ynacCq51v3Qc
+3.新生王(newborn king) E 120
+https://youtu.be/Ag4a6hZIRi8?si=czQ32XZQ2tzwZnAR
+
+服事同工
+小幫手：彥宏
+主領A組：小昭、致為
+主領B組：詩雅、世平
+Vocal：
+E.Guitar：知予
+Guitar：伯宣
+Bass ：千蕙
+Percussion/SPD：
+鼓：宸安
+Keyboard ：群恩
+MD: 知予
+音控現場：志翔
+音控線上：偉婷
+投影：彥宏
+```
+
+這則有好幾處要先問（使用者確認過的答案）：
+- 標題寫 12 月、內文寫「10/20」→ 是 12/20 的筆誤。
+- 「假設樂器」→「架設樂器」。「8:50～09:00」只有 10 分鐘不合理 → 改成 8:50～10:00。
+- 分組名稱寫成「A組（小昭、致為）」「B組（詩雅、世平）」，依主日順序先 A 後 B（練習順序是先 B 後 A，不影響網頁順序）。編號接續（A 1–3、B 4–6），B組不從 1 重新編號。
+- `Ab 6/8 72`：Key `Ab`、速度 72，拍號放備註「6/8 拍」。B組歌名外的英文括號照原樣保留。
+- 「Vocal：」「Percussion/SPD：」後面沒人 → 整行拿掉。
+- 沒有主題、沒有經文：拿掉主題行，兩組經文欄留空字串。副標用「12月第3週主日 聖誕節慶敬拜配搭」。
