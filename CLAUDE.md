@@ -23,8 +23,8 @@
 - 如果使用者給的是完整的新 HTML，就整份取代 `index.html`；但要確認頁尾仍是上面那個 Autotune 按鈕（若新檔又是舊的複製區塊，改回按鈕版），並刪除末尾的 Cloudflare Insights 腳本。
 - 用 curl 抓 boba.page 這類網址時要加瀏覽器的 User-Agent/Accept 標頭，大小與 SHA-256 才會和使用者給的一致（Cloudflare 只對瀏覽器請求插入統計腳本）。對不上就先停下來問。
 - 改完後用 Autotune 的 `parseSetlist` 驗證每首歌都能解析出 Key 與速度，再提交推送到 main。
-- 字體層級：標籤（時間、角色名、Key 等）用思源黑體 14px、陶褐色；內容（時段內容、人名、歌名、標題）用仙人掌體。
+- 字體層級：標籤（時間、角色名、Key 等）用思源黑體 14px、陶褐色；內容（時段內容、人名、歌名、各區標題）用獅尾四季春 Regular；頁首大標題「敬拜歌單」用獅尾四季春 Light。
 - 點曲目的 Key 方塊會在下方面板開啟 Autotune 並套用該曲（同網域 iframe，靠 Autotune 的 `#songs .song[data-idx]` 曲目卡）；Autotune 若改了曲目卡的結構，`tunerPick` 要跟著改。
-- 標題、歌名、人名用仙人掌體（Cactus Classical Serif，傳承字形）。會被畫成異體的字（例：為→爲、彥→彦、說→説、真→眞、尚→尙）改用思源宋體顯示：`<style>` 第二行 `@import` 的 Noto Serif TC `text=` 參數就是補字清單。每週若新的人名或歌名出現異體（和公告寫法不同），把那個字加進這個清單（URL 編碼）。
+- 獅尾四季春字型放在 `fonts/swei-spring/`（自架，SIL OFL）：Regular 依 unicode-range 切成分片，涵蓋所有常用字，每週新的人名歌名不用處理；Light 只含「敬拜歌單」四字（`title-light.woff2`），若要改大標題文字，得從原字型重新截字（max32002/swei-spring 的 `CJK TC/SweiSpringCJKtc-Light.ttf`，用 `pyftsubset --text=…`）。
 - **現場編輯**：網址加 `?edit` 進入編輯模式（需在該手機設定一次 GitHub fine-grained 存取碼，只給本 repo 的 Contents 讀寫）。可改每首歌的 Key、速度、備註，會直接提交到 main（提交訊息以「現場調整：」開頭）。所以**每週更新前一定先 `git pull` 拿最新的 main**，不要蓋掉現場改過的內容。`var groups=…;` 必須維持單獨一行、用單引號字串的寫法，編輯功能靠這個格式讀寫。
 - JavaScript 保持 ES5 語法（照顧 LINE 內建瀏覽器）。
