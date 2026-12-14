@@ -23,4 +23,5 @@
 - 如果使用者給的是完整的新 HTML，就整份取代 `index.html`；但要確認頁尾仍是上面那個 Autotune 按鈕（若新檔又是舊的複製區塊，改回按鈕版），並刪除末尾的 Cloudflare Insights 腳本。
 - 用 curl 抓 boba.page 這類網址時要加瀏覽器的 User-Agent/Accept 標頭，大小與 SHA-256 才會和使用者給的一致（Cloudflare 只對瀏覽器請求插入統計腳本）。對不上就先停下來問。
 - 改完後用 Autotune 的 `parseSetlist` 驗證每首歌都能解析出 Key 與速度，再提交推送到 main。
+- 標題、歌名、人名用仙人掌體（Cactus Classical Serif，傳承字形）。會被畫成異體的字（例：為→爲、彥→彦、說→説、真→眞、尚→尙）改用思源宋體顯示：`<style>` 第二行 `@import` 的 Noto Serif TC `text=` 參數就是補字清單。每週若新的人名或歌名出現異體（和公告寫法不同），把那個字加進這個清單（URL 編碼）。
 - JavaScript 保持 ES5 語法（照顧 LINE 內建瀏覽器）。
