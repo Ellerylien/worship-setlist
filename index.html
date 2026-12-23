@@ -21,7 +21,9 @@ function saveSetlist(){try{localStorage.setItem('ats_setlist',setlistText);local
 $('autotune').onclick=function(){if(!saveSetlist()){$('autotuneStatus').textContent=' 此瀏覽器無法儲存歌單，請改用一般瀏覽器開啟。';return}location.href=AUTOTUNE_URL};
 // 點 Key：在下方面板開啟 Autotune（同網域 iframe，共用 localStorage），並直接套用該曲（點 Autotune 歌單裡第 n 張曲目卡）。再點同一個 Key 或 × 就關閉。
 var tunerIdx=-1,tunerOpen=false,tunerLoaded=false,tunerFrame=$('tuner-frame'),tunerReturn=null;
-function tunerPick(){if(tunerIdx<0)return;var ok=false;try{var c=tunerFrame.contentDocument.querySelector('#songs .song[data-idx="'+tunerIdx+'"]');if(c){c.click();ok=true}}catch(e){}$('tuner-note').textContent=ok?'':'請在 Autotune 歌單中點選本曲。'}
+// 第一次載入時 Autotune 的進場動畫會把鋼琴暫時往下移，「載入中」提示也還佔著面板高度，它自己的置中捲動會因此多捲一點；所以收起提示後，用不受動畫影響的 offsetTop 重算置中位置。
+function tunerCenter(){var w=tunerFrame.contentWindow,el=w.document.querySelector('.piano-case'),top=0,h;if(!el)return;h=el.offsetHeight;while(el){top+=el.offsetTop;el=el.offsetParent}w.scrollTo(0,Math.max(0,Math.round(top-(w.innerHeight-h)/2)))}
+function tunerPick(){if(tunerIdx<0)return;var ok=false;try{var c=tunerFrame.contentDocument.querySelector('#songs .song[data-idx="'+tunerIdx+'"]');if(c){c.click();ok=true}}catch(e){}$('tuner-note').textContent=ok?'':'請在 Autotune 歌單中點選本曲。';if(ok)try{tunerCenter()}catch(e){}}
 function setExpanded(){for(var i=0;i<tracks.length;i++)tracks[i].keyButton.setAttribute('aria-expanded',String(tunerOpen&&i===tunerIdx))}
 function closeTuner(){if(!tunerOpen)return;tunerOpen=false;$('tuner').hidden=true;document.body.style.overflow='';setExpanded();if(tunerReturn)tunerReturn.focus()}
 function openTuner(i){if(tunerOpen&&tunerIdx===i){closeTuner();return}if(!saveSetlist()){location.href=AUTOTUNE_URL;return}tunerIdx=i;tunerOpen=true;tunerReturn=tracks[i].keyButton;$('tuner-title').textContent=tracks[i].no+'. '+tracks[i].name;$('tuner').hidden=false;document.body.style.overflow='hidden';setExpanded();$('tuner-close').focus();if(tunerLoaded)tunerPick();else{$('tuner-note').textContent='Autotune 載入中…';if(!tunerFrame.getAttribute('src'))tunerFrame.src=AUTOTUNE_URL}}
