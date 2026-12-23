@@ -27,4 +27,5 @@
 - 點曲目的 Key 方塊會在下方面板開啟 Autotune 並套用該曲（同網域 iframe，靠 Autotune 的 `#songs .song[data-idx]` 曲目卡）；Autotune 若改了曲目卡的結構，`tunerPick` 要跟著改。
 - 獅尾四季春字型放在 `fonts/swei-spring/`（自架，SIL OFL）：Regular 依 unicode-range 切成分片，涵蓋所有常用字，每週新的人名歌名不用處理；Light 只含「敬拜歌單」四字（`title-light.woff2`），若要改大標題文字，得從原字型重新截字（max32002/swei-spring 的 `CJK TC/SweiSpringCJKtc-Light.ttf`，用 `pyftsubset --text=…`）。
 - **現場編輯**：網址加 `?edit` 進入編輯模式（需在該手機設定一次 GitHub fine-grained 存取碼，只給本 repo 的 Contents 讀寫）。可改每首歌的 Key、速度、備註，會直接提交到 main（提交訊息以「現場調整：」開頭）。所以**每週更新前一定先 `git pull` 拿最新的 main**，不要蓋掉現場改過的內容。`var groups=…;` 必須維持單獨一行、用單引號字串的寫法，編輯功能靠這個格式讀寫。
+- 備註可以放網址：頁面會自動變成可點的連結，給 Autotune 的歌單文字會自動去掉網址（Autotune 會略過含網址的行）。
 - JavaScript 保持 ES5 語法（照顧 LINE 內建瀏覽器）。
